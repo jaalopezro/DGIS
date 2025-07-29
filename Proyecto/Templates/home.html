@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Bienvenido, {{ user.nombres }}</h2>
+<p>Rol: {{ user.rol.dispname }}</p>
+<a href="{% url 'logout' %}">Cerrar sesión</a>
+{% endblock %}
