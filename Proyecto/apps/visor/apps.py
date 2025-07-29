@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class RadicacionConfig(AppConfig):
+class VisorConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'radicacion'
+    name = 'visor'
