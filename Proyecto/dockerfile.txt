@@ -1,0 +1,17 @@
+# Imagen base oficial de Python
+FROM python:3.11
+
+# Variables para no crear archivos pyc y tener logs más limpios
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# Establecer el directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiar el archivo de dependencias e instalarlo
+COPY requirements.txt /app/
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+# Copiar el resto del proyecto
+COPY . /app/
