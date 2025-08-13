@@ -1,6 +1,7 @@
 from pathlib import Path
 from  dotenv import load_dotenv
 import os
+from datetime import timedelta
 
 load_dotenv()
 
@@ -20,7 +21,7 @@ SECRET_KEY = 'django-insecure-ep8mvnn5wy3$1p*=+od8uh%tjuj1^r$7d4-nya5jc*rb1z09$^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -35,6 +36,9 @@ INSTALLED_APPS = [
     'apps.core', 
     'apps.inicio',
     'apps.visor', 
+    'rest_framework',
+    'corsheaders',
+    'apps.api',
 
 ]
 
@@ -47,26 +51,45 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ]
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+}
+
 
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
-    {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [
-            os.path.join(BASE_DIR, 'templates'), 
-            os.path.join(BASE_DIR, 'apps/inicio/templates'), 
-            os.path.join(BASE_DIR, 'apps/visor/templates'), 
-        ],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-            ],
-        },
-    },
+    # {
+    #     'BACKEND': 'django.template.backends.django.DjangoTemplates',
+    #     'DIRS': [
+    #         os.path.join(BASE_DIR, 'templates'), 
+    #         os.path.join(BASE_DIR, 'apps/inicio/templates'), 
+    #         os.path.join(BASE_DIR, 'apps/visor/templates'), 
+    #     ],
+    #     'APP_DIRS': True,
+    #     'OPTIONS': {
+    #         'context_processors': [
+    #             'django.template.context_processors.request',
+    #             'django.contrib.auth.context_processors.auth',
+    #             'django.contrib.messages.context_processors.messages',
+    #         ],
+    #     },
+    # },
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
