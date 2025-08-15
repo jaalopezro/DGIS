@@ -5,8 +5,7 @@ from datetime import timedelta
 
 load_dotenv()
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,29 +26,36 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'apps.core', 
-    'apps.inicio',
-    'apps.visor', 
-    'rest_framework',
-    'corsheaders',
-    'apps.api',
+    # Núcleo de Django
+    "django.contrib.admin",          # opcional, pero recomendable
+    "django.contrib.auth",
+    "django.contrib.contenttypes",   # <- ¡esta es la clave del error!
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 
+    # Terceros
+    "rest_framework",
+    "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",  # si usarás /logout con blacklist
+    "corsheaders",
+    "django_filters",
+
+    # Tus apps
+    "apps.core",
+    # "apps.inicio",
+    # "apps.visor",
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
@@ -68,28 +74,34 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'ROTATE_REFRESH_TOKENS': True,
+    'BLACKLIST_AFTER_ROTATION': True,
 }
 
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:4200",  # Puerto por defecto de Angular en desarrollo
+    "http://127.0.0.1:4200",
+]
 
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
-    # {
-    #     'BACKEND': 'django.template.backends.django.DjangoTemplates',
-    #     'DIRS': [
-    #         os.path.join(BASE_DIR, 'templates'), 
-    #         os.path.join(BASE_DIR, 'apps/inicio/templates'), 
-    #         os.path.join(BASE_DIR, 'apps/visor/templates'), 
-    #     ],
-    #     'APP_DIRS': True,
-    #     'OPTIONS': {
-    #         'context_processors': [
-    #             'django.template.context_processors.request',
-    #             'django.contrib.auth.context_processors.auth',
-    #             'django.contrib.messages.context_processors.messages',
-    #         ],
-    #     },
-    # },
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [
+            os.path.join(BASE_DIR, 'templates'), 
+            os.path.join(BASE_DIR, 'apps/inicio/templates'), 
+            os.path.join(BASE_DIR, 'apps/visor/templates'), 
+        ],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
@@ -160,8 +172,3 @@ LOGIN_URL = 'login'  # URL donde redirigir usuarios no autenticados
 LOGIN_REDIRECT_URL = 'inicio:dashboard'  # Donde ir después del login
 LOGOUT_REDIRECT_URL = 'login'  # Donde ir después de logout
 
-# Añade esto para archivos estáticos
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'apps/inicio/static'),
-    os.path.join(BASE_DIR, 'apps/visor/static'),
-]
