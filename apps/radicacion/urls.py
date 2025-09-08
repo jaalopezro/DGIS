@@ -1,6 +1,8 @@
 
-from django.urls import path
+from .views.solicitud import SolicitudViewSet
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = [
+router = DefaultRouter()
+router.register(r"solicitud", SolicitudViewSet, basename="solicitud")
 
-]
+urlpatterns = router.urls

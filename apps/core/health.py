@@ -2,6 +2,8 @@ from django.db import connections
 from django.http import JsonResponse
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
+from django.conf import settings
+from rest_framework.response import Response
 
 class HealthView(APIView):
     permission_classes = [AllowAny]
@@ -28,3 +30,10 @@ class HealthView(APIView):
 
         status = 200 if all(v == "ok" for v in checks.values()) else 503
         return JsonResponse({"status": "ok" if status == 200 else "degraded", "checks": checks}, status=status)
+    
+    def get(self, request):
+        mode = "DEVELOPMENT" if settings.DEBUG else "PRODUCTION"
+        return Response({
+            "status": "ok",
+            "mode": mode
+        })

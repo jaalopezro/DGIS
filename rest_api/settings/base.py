@@ -1,6 +1,9 @@
 import os
 import dj_database_url
 from dotenv import load_dotenv 
+import os
+import firebase_admin
+from firebase_admin import credentials, storage
 
 from pathlib import Path
 from datetime import timedelta
@@ -23,7 +26,6 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "apps.accounts",
-    "apps.inicio",
     "apps.radicacion",
     "apps.core",                       
     "drf_spectacular",                  # <--- swagger

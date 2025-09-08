@@ -15,6 +15,8 @@ urlpatterns = [
 
     # Tus apps
     path("api/v1/auth/", include("apps.accounts.urls")),
-    path("api/v1/inicio/", include("apps.inicio.urls")),
     path("api/v1/radicacion/", include("apps.radicacion.urls")),
+    #prueba 
+
+
 ]
